@@ -6,26 +6,26 @@
 
 - Wesentliche Elemente des Modells: 
 
-   - Nutzenfunktion, insb. Grad des abnehmenden Grenznutzens
+- Nutzenfunktion, insb. Grad des abnehmenden Grenznutzens
 
-   - Grad der Gegenwartspräferenz, ausgedrückt im Diskontsatz
+- Grad der Gegenwartspräferenz, ausgedrückt im Diskontsatz
 
-   - Wachstumsrate der Ressource (negativ bei Schrumpfung)
+- Wachstumsrate der Ressource (negativ bei Schrumpfung)
 
 
 - Grundlegende Abwägung: 
 
-   - Konsum heute ist besser als Konsum morgen (Gegenwartspräferenz)
+- Konsum heute ist besser als Konsum morgen (Gegenwartspräferenz)
 
-   - Aber abnehmender Grenznutzen (daher Glättung des Konsums über die Zeit) und
+- Aber abnehmender Grenznutzen (daher Glättung des Konsums über die Zeit) und
 
-   - Wachstum ermöglicht mehr Konsum in der Zukunft bei Verzicht in der Gegenwart 
+- Wachstum ermöglicht mehr Konsum in der Zukunft bei Verzicht in der Gegenwart 
 
 ## Zwei-Perioden-Modell
 
 ### Nutzenfunktion 
 
-$U=u(x_0) + \frac{u(x_1)}{1+i}$
+$U=u(x_0) + \frac{u(x_1)}{1+\rho}$
 
 hier mit $u(x_t) = ln(x_t)$
 
@@ -37,60 +37,161 @@ $x_1 = (X_0 -x_0)(1+r)$
 
 ### Grafische Repräsentation der Lösung 
 
-Steigung der Indifferenzkurve: $-\frac{u'_0}{u'_1\times \frac{1}{1+i}} = -\frac{\frac{1}{x_0}}{\frac{1}{x_1}\frac{1}{1+i}}=-\frac{x_1(1+i)}{x_0}$
+Steigung der Indifferenzkurve: $-\frac{u'_0}{u'_1\times \frac{1}{1+\rho}} = -\frac{\frac{1}{x_0}}{\frac{1}{x_1}\frac{1}{1+\rho}}=-\frac{x_1(1+\rho)}{x_0}$
 
 Steigung der Budgetgerade:$-(1+r)$
 
-```{python Zwei-Perioden}
-#| warning: false
+```{r}
 #| message: false
-#| eval: true
+#| warning: false
+#| fig-cap: "Intertemporale Optimierung über zwei Perioden"
 
-{{< include _zwei-perioden.py >}}
+library(ggplot2)
+
+# Parameter und Anfangsausstattung
+X <- 100
+rho <- 0.10   # Gegenwartspräferenz / Diskontsatz (statt i)
+r <- 0.05     # Wachstumsrate der Ressource (statt g)
+
+# Optimale Konsummengen bei U = ln(x1) + (1 / (1 + rho)) * ln(x2)
+# und Budgetbeschränkung x2 = (X - x1) * (1 + r)
+x1_opt <- X * (1 + rho) / (2 + rho)
+x2_opt <- (X - x1_opt) * (1 + r)
+U_opt <- log(x1_opt) + (1 / (1 + rho)) * log(x2_opt)
+
+# Achsenabschnitte der Budgetgerade
+x1_budget <- X
+x2_budget <- X * (1 + r)
+
+# Indifferenzniveaus und Farben
+U_values <- c(U_opt - 1, U_opt, U_opt + 1)
+colors <- c("blue", "green", "blue")
+
+# Funktion für Indifferenzkurve x2(x1) bei gegebenem Nutzenniveau u
+ind_curve <- function(x1_val, u_val) {
+  exp((1 + rho) * (u_val - log(x1_val)))
+}
+
+# Datenrahmen für Kurven und Beschriftungen erstellen
+x_grid <- seq(0.01, x1_budget + 0.5, length.out = 1000)
+
+budget_df <- data.frame(
+  x = x_grid,
+  y = (X - x_grid) * (1 + r)
+)
+
+ind_df <- do.call(rbind, lapply(seq_along(U_values), function(idx) {
+  u_val <- U_values[idx]
+  data.frame(
+    x = x_grid,
+    y = ind_curve(x_grid, u_val),
+    u_level = factor(idx),
+    color = colors[idx],
+    label = paste0("U=", round(u_val, 2)),
+    stringsAsFactors = FALSE
+  )
+}))
+
+label_df <- do.call(rbind, lapply(seq_along(U_values), function(idx) {
+  u_val <- U_values[idx]
+  data.frame(
+    x = x1_budget + 0.5,
+    y = ind_curve(x1_budget, u_val),
+    color = colors[idx],
+    label = paste0("U=", round(u_val, 2)),
+    stringsAsFactors = FALSE
+  )
+}))
+
+# Plot erstellen
+p <- ggplot() +
+  geom_line(
+    data = budget_df,
+    aes(x = x, y = y),
+    color = "red",
+    linewidth = 0.8
+  ) +
+  geom_line(
+    data = ind_df,
+    aes(x = x, y = y, group = u_level, color = I(color)),
+    linewidth = 1
+  ) +
+  geom_text(
+    data = label_df,
+    aes(x = x, y = y, label = label, color = I(color)),
+    hjust = 0,
+    vjust = 0.5,
+    size = 3.5
+  ) +
+  geom_segment(
+    aes(x = x1_opt, y = 0, xend = x1_opt, yend = x2_opt),
+    linetype = "dashed",
+    linewidth = 0.5
+  ) +
+  geom_segment(
+    aes(x = 0, y = x2_opt, xend = x1_opt, yend = x2_opt),
+    linetype = "dashed",
+    linewidth = 0.5
+  ) +
+  geom_point(
+    aes(x = x1_opt, y = x2_opt),
+    size = 2.5
+  ) +
+  labs(
+    title = "Intertemporale Konsumoptimierung im Zwei-Perioden-Modell",
+    x = expression(x[0]),
+    y = expression(x[1]),
+    caption = "Abbildung: Jan S. Voßwinkel"
+  ) +
+  coord_cartesian(
+    xlim = c(0, x1_budget + 8),
+    ylim = c(0, x2_budget + 10)
+  ) +
+  scale_x_continuous(breaks = c(0, round(x1_opt, 2), round(x1_budget))) +
+  scale_y_continuous(breaks = c(0, round(x2_opt, 2), round(x2_budget))) +
+  theme_light()
+
+p
 ```
 
 
-<iframe 
-  src="https://janvoss.shinyapps.io/Intertemporale_Konsumoptimierung/" 
-  width="100%" 
-  height="1200" 
-  title="Intertemporale Optimierung">
-</iframe>
+
+[Interaktives Modell zur Konsumoptimierung](https://shinylive.io/r/app/#code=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)
 
 ### Die Euler-Gleichung 
 
 - Aus der Grafik: Steigung der Budgetbeschränkung = Steigung der Indifferenzkurve
 
 
-- $- \frac{u_0' (1+i)}{u_1'} = -(1+r)$   
-$\iff \boxed{u_1' = \frac{1+i}{1+r} u_0'}$
+- $- \frac{u_0' (1+\rho)}{u_1'} = -(1+r)$   
+$\iff \boxed{u_1' = \frac{1+\rho}{1+r} u_0'}$
 
 - Der *korrigierte* Grenznutzen ist in allen Perioden gleich
 
 - Sonst wäre (bei abnehmendem Grenznutzen) Periodensrbitrage durch Konsumverlagerung möglich.
 
 - korrigiert:  
-   - $(1+i)$: Der Grenznutzen der zukünftigen Periode ist um den Faktor (1+i) *höher*, da der Nutzen der zukünftigen Periode mit $\frac{1}{1+i}$ diskontiert wird.  
+  - $(1+\rho)$: Der Grenznutzen der zukünftigen Periode ist um den Faktor $(1+\rho)$ *höher*, da der Nutzen der zukünftigen Periode mit $\frac{1}{1+\rho}$ diskontiert wird.  
 
-  - $(1+r)$: Der Grenznutzen der zukünftigen Periode ist um den Faktor $\frac{1}{1+r}$ *geringer*, da durch Wachstum die Ressource weniger knapp ist und daher mehr konsumiert (und damit der geringere Grenznutzen ausgeglichen) werden kann.
+- $(1+r)$: Der Grenznutzen der zukünftigen Periode ist um den Faktor $\frac{1}{1+r}$ *geringer*, da durch Wachstum die Ressource weniger knapp ist und daher mehr konsumiert (und damit der geringere Grenznutzen ausgeglichen) werden kann.
 
-- Für die Nutzenfunktion $u(x_t)= ln(x_t)$ heißt das: $\frac{1}{x_1} = \frac{1+i}{1+r} \frac{1}{x_0}$ $\iff \boxed{x_1 = \frac{1+r}{1+i} x_0}$
+- Für die Nutzenfunktion $u(x_t)= ln(x_t)$ heißt das: $\frac{1}{x_1} = \frac{1+\rho}{1+r} \frac{1}{x_0}$ $\iff \boxed{x_1 = \frac{1+r}{1+\rho} x_0}$
   
   
 Für Lösung gleichsetzen:
-$x_0 \frac{1+r}{1+i}=(X_0-x_0)(1+g)$
+$x_0 \frac{1+r}{1+\rho}=(X_0-x_0)(1+r)$
 
-$\iff \frac{x_0}{1+i}=X_0-x_0$
+$\iff \frac{x_0}{1+\rho}=X_0-x_0$
 
-$\iff \frac{X_0-x_0}{x_0}=\frac{1}{1+i}$
+$\iff \frac{X_0-x_0}{x_0}=\frac{1}{1+\rho}$
 
-$\iff \frac{X_0}{x_0}-1=\frac{1}{1+i}$
+$\iff \frac{X_0}{x_0}-1=\frac{1}{1+\rho}$
 
-$\iff \frac{X_0}{x_0}=1+\frac{1}{1+i}$
+$\iff \frac{X_0}{x_0}=1+\frac{1}{1+\rho}$
 
-$$\iff \boxed{x_0 = X_0 \frac{1 + i}{2 + i}}$$  
+$$\iff \boxed{x_0 = X_0 \frac{1 + \rho}{2 + \rho}}$$  
   
-
+  
 ## T-Perioden-Modell, kontinuierliche Zeit
 
 Wenn eine Ressource in kontinuierlicher Zeit mit der Wachstumsrate rg$ wächst, und sie ursprünglich $X_0$ beträgt, dann beträgt sie nach $T$ Perioden $X_T=X_0 \times  e^{r\times T}$ Einheiten.
@@ -173,99 +274,127 @@ $$ \boxed{x_t=i X_0\times e^{(r-i)t}}$$
 
 :::
 
-```{python}
+```{r}
 #| message: false
 #| warning: false
+#| fig-cap: "Intertemporaler Konsumpfad bei unendlichem Zeithorizont"
 
-import numpy as np
-from sympy import symbols, exp, log, integrate, lambdify
-from lets_plot import *
-from scipy.integrate import odeint
-from scipy.optimize import brentq
-LetsPlot.setup_html()
+library(ggplot2)
+library(deSolve)
 
 # Konfiguration
-X_0, i, g = 100, 0.03, 0.06
-t_sym = symbols('t', real=True, positive=True)
-time = np.linspace(0, 100, 500)
+X_0 <- 100
+rho <- 0.03
+r   <- 0.06
 
-# SymPy Berechnungen
-x_t = X_0 * i * exp((g - i) * t_sym)
-U_t = integrate(log(x_t) * exp(-i * t_sym), (t_sym, 0, t_sym))
-Uz_t = integrate(log(X_0 * g) * exp(-i * t_sym), (t_sym, 0, t_sym))
+time <- seq(0, 100, length.out = 500)
 
-# Numerische Funktionen
-f_x, f_U, f_Uz = [lambdify(t_sym, f, 'numpy') for f in [x_t, U_t, Uz_t]]
+# Entnahmepfade:
+# Optimaler Pfad: x(t) = rho * X_0 * exp((r - rho) * t)
+# Vergleichspfad (Ertragskonsum): z(t) = r * X_0
+f_x  <- function(t) X_0 * rho * exp((r - rho) * t)
+f_z  <- function(t) rep(X_0 * r, length(t))
 
-# Differentialgleichung für Ressourcenbestand
-def dXdt(X, t):
-    return g * X - f_x(t)  # Wachstum - Entnahme
-
-# Lösen der ODE
-X_values = odeint(dXdt, X_0, time).flatten()
-
-# Separaten DataFrames für jeden Plot erstellen
-df_entnahme = {
-    'Zeit': np.concatenate([time, time]),
-    'Wert': np.concatenate([f_x(time), np.full_like(time, X_0 * g)]),
-    'Kurve': ['x(t)'] * len(time) + ['z(t)'] * len(time)
+# Abgezinster Gesamtnutzen bis Zeitpunkt t:
+# U(t)  = int_0^t ln(x(s)) * exp(-rho * s) ds
+# Uz(t) = int_0^t ln(z(s)) * exp(-rho * s) ds
+cum_utility <- function(t_vec, rate_fn) {
+  sapply(t_vec, function(t_end) {
+    if (t_end <= 0) return(0)
+    integrate(
+      function(s) log(rate_fn(s)) * exp(-rho * s),
+      lower = 0,
+      upper = t_end
+    )$value
+  })
 }
 
-df_nutzen = {
-    'Zeit': np.concatenate([time, time]),
-    'Nutzen': np.concatenate([f_U(time), f_Uz(time)]),
-    'Art': ['U(t)'] * len(time) + ['Uz(t)'] * len(time)
+U_vals  <- cum_utility(time, f_x)
+Uz_vals <- cum_utility(time, f_z)
+
+# Differentialgleichung für den Ressourcenbestand: dX/dt = r * X(t) - x(t)
+dXdt <- function(t, state, parms) {
+  X_curr <- state[1]
+  dX <- r * X_curr - f_x(t)
+  list(c(dX))
 }
 
-df_ressource = {
-    'Zeit': time,
-    'Bestand': X_values
+ode_sol  <- ode(y = c(X = X_0), times = time, func = dXdt, parms = NULL)
+X_values <- as.numeric(ode_sol[, "X"])
+
+# DataFrames für die drei Plots
+df_entnahme <- data.frame(
+  Zeit  = c(time, time),
+  Wert  = c(f_x(time), f_z(time)),
+  Kurve = rep(c("x(t)", "z(t)"), each = length(time))
+)
+
+df_nutzen <- data.frame(
+  Zeit   = c(time, time),
+  Nutzen = c(U_vals, Uz_vals),
+  Art    = rep(c("U(t)", "Uz(t)"), each = length(time))
+)
+
+df_ressource <- data.frame(
+  Zeit    = time,
+  Bestand = X_values
+)
+
+# 1. Plot: Entnahmepfade
+plot_entnahme <- ggplot(df_entnahme, aes(x = Zeit, y = Wert, color = Kurve)) +
+  geom_line(linewidth = 1) +
+  scale_color_manual(values = c("x(t)" = "blue", "z(t)" = "red")) +
+  labs(
+    title = "Entnahmepfade",
+    x = "Zeit t",
+    y = "Entnahmerate",
+    color = "Legende:"
+  ) +
+  theme_light()
+
+# 2. Plot: Abgezinster Gesamtnutzen
+plot_nutzen <- ggplot(df_nutzen, aes(x = Zeit, y = Nutzen, color = Art)) +
+  geom_line(linewidth = 1) +
+  scale_color_manual(values = c("U(t)" = "blue", "Uz(t)" = "red")) +
+  labs(
+    title = "Abgezinster Gesamtnutzen",
+    x = "Zeit t",
+    y = "Gesamtnutzen",
+    color = "Legende:"
+  ) +
+  theme_light()
+
+# 3. Plot: Entwicklung des Ressourcenbestands
+plot_ressource <- ggplot(df_ressource, aes(x = Zeit, y = Bestand)) +
+  geom_line(color = "darkgreen", linewidth = 1) +
+  labs(
+    title = "Entwicklung des Ressourcenbestands",
+    x = "Zeit t",
+    y = expression("Ressourcenbestand " * X(t))
+  ) +
+  coord_cartesian(ylim = c(0, NA)) +
+  theme_light()
+
+print(plot_entnahme)
+print(plot_nutzen)
+print(plot_ressource)
+
+# Nullstellensuche für U(t) - Uz(t) = 0
+diff_nutzen <- function(t) {
+  cum_utility(t, f_x) - cum_utility(t, f_z)
 }
 
-# Plot Entnahmepfade
-plot_entnahme = (ggplot(df_entnahme)
-                + geom_line(aes('Zeit', 'Wert', color='Kurve'), size=1)
-                + scale_color_manual(values=['blue', 'red'])
-                + labs(title='Entnahmepfade',
-                      x='Zeit t',
-                      y='Entnahmerate',
-                      color='Legende:')
-                + theme(legend_position='right'))
+root_res <- tryCatch(
+  uniroot(diff_nutzen, interval = c(0.01, 200)),
+  error = function(e) NULL
+)
 
-# Plot Nutzenfunktionen
-plot_nutzen = (ggplot(df_nutzen)
-              + geom_line(aes('Zeit', 'Nutzen', color='Art'), size=1)
-              + scale_color_manual(values=['blue', 'red'])
-              + labs(title='Abgezinster Gesamtnutzen',
-                    x='Zeit t',
-                    y='Gesamtnutzen',
-                    color='Legende:')
-              + theme(legend_position='right'))
-
-# Plot Ressourcenentwicklung
-plot_ressource = (ggplot(df_ressource)
-                 + geom_line(aes('Zeit', 'Bestand'), color='darkgreen', size=1)
-                 + labs(title='Entwicklung des Ressourcenbestands',
-                       x='Zeit t',
-                       y='Ressourcenbestand X(t)')
-                 + ylim(0, None))
-
-plot_entnahme.show()
-plot_nutzen.show()
-plot_ressource.show()
-
-# Nullstellensuche
-try:
-    t_root = brentq(lambda t: f_U(t) - f_Uz(t), 0.01, 200)
-    print(f"Schnittpunkt bei t = {t_root:.2f}")
-except ValueError:
-    print("Kein Schnittpunkt im Intervall gefunden")
-
+if (!is.null(root_res)) {
+  cat(sprintf("Schnittpunkt bei t = %.2f\n", root_res$root))
+} else {
+  cat("Kein Schnittpunkt im Intervall gefunden\n")
+}
 ```
 
-<iframe 
-  src="https://janvoss.shinyapps.io/Intertemporal-unendlich/" 
-  width="100%" 
-  height="1600" 
-  title="Intertemporale Optimierung, unendlicher Horizont">
-</iframe>
+
+[Intertemoraler Konsumpfad bei unendlichem Zeithorizont](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAYgB8ACAMwEsAbORetTLAHQjr1SzUu04ARAJ7QYzAM4EAFnHpY4cuUQCuAJwIUAtADWA1iSKyVAZWYwtrKMJL9+rZgCMdUHZIAUcxWYISQBKFwgtZnoAHgMmVkiAEwAFKABzOF9+eiF0uQASZShErIgcnNI8-LlSSXZfAAkAFQBZABkssGzynPciRMl6EG6enMYSUgNGWDZJTgByAEkyOB153Ho5KAg5AzlV5kYAbhHR9ygCEzSdbQhEg2JWIh1OakYADkYATmmTstGAL6nHIYYSiOAGVDbOCsIbA8rnS7XW73R7PV4ABgxAHZ3IxjvCcmiXvQAO6Bch-UblKGJRJBNKcABMGNQAA8qdT6H0dIlVgYvPStHJOO92ZzqTBvGkggY+qRSBZmayOfCgf8ehhSTDYcMNWcLlcblo7g8iE8SW98daJWdnnySQBGdmbc3MRL0ahwL5wfQE-U9HkOgXFZjC0XiwncohsvaKYpEUmcDH0AAsLoAbC6dGlzr4MRsC-QixiMBiAKwhW05dXUjCoJ6TYhkKBBVZwgM04r0iCM+iO8uRzu9Q3Ik2o83oz3Wm1RoP8wVhkX0MWq4fR2MBBNJ4tpzPZ3NQfOFk-FjCOqtRqU52XyxUwZVD6m10bUHTqeykAD62lIqC0pAdlyTATHszAAF4cP255wDA1blOMZAGNqzBpIopCcH0rCJPBRKTpaADMRG4fQtI9n2A5Ply84kkyLqaG4HrUEy7xQNiqbliRNEhkKy6rlxo7GqaxKvHAGb4nAOFRuQbKTFAbhpBAnD6CsOjwS+OS8GAIRhP8IS4OEOT0gAbqUPQEA4Gj0AAvPQWlguwkLQqwWkGfqiiOp0UgyPISgqGoGjaHohimOYlj0DYdgOE4EBabpOT6YZmzunA5w6G0UCSL+ZnlHIKVpakEAwjlPRyIxqzLP+pAlaMWkABoYq5UZacsIjMPJ7YBZougqe46iVHc9B1YAAQSIE166yGUtnlkWUpsjZ9AskWxnyVoKi2Y6WIbDUcCoAtjrwolnZlSlOiVQBNU9FpOiKEQ43AVp4jyGYZBbKQ4H0AA9PQADicAZBApLeKQcioDoAAnjCrBQH2AIPAY14FeQQLbNUDzRtGwrQk61nhiBHbeQe22aWWLlodbnUidDrndVzVgDo91clpADqFyKDUWgwHIXjkPQLyM5KyPExsc37Zjq04yTGYE7tKNlhW5PwqgjStB0WnRO4AB8LT9Dq2zQIo8CINEn1a-QADyqDCFK7A6PQACiZAG-AqDTB6bK+KQIQLSN9CAKNE9Cw-79BwNEchaKgmu+HbgBIRIHISkCb4eR3F8XlEdpxSkEhXFfCJm+O6C3XR+rDfr+VWuUIcCyebAFVZ0NxEN+1twKnFOjPnFlQFZtlaQ2Tdmi2bYM3gpGNrXf4XX3jZfhQpDO63o-KKh6FF2ABGpiqbd58wpldz3dlgP3TYTK2RUjxsx8T-X09N1+76BT1i8bMvaGAb36+b+y2+dp3llyGvY+g9KjD0rlfOuU8j4zwiO9CgldX6rw-hvLe2k04JW6LpXS-B9g6GMu2WITATQEBigXCAVUNjlwAt7PUFRbBwC-GjeQMQ4jvguMIPBvgaG5TgAAR2PP2La9B2C9lIIoDAv4FozQxGnAEWD-gwF1qwL8iRHBQGYXzOAbDd6ZC4TkOqX4UzqKCFVfIDVTg3SIDkAhxiAL5AseYno1iyG2IZvqFu6iW4MLZPIXwaChDmisXER0EIMxJRyNQC2VtbAdTto7eeUBDa7TdpwD2XsfYGPoAAKj5rdLJIc2TK2jvQFht1vbZK9qcNkX5AIEMYEQkhaTdHlH0SmbJFi8nV0KXbEpRAylCD8eqU4ESupBV6v1bYHo6qe29lAYU9BEh1U+okd+fM8lTLSXEVJ+khr5m9rZFppxDj0F8FAdwcho7e01v42EAAyG5XAzlFJ6Zc651D4T6KxmtABBCWkdIKUU8pdDvZxF8L8tpuTvo6D6b4TpAKhBAuKfkrpiKLF9JbjpU4AIQ6sH2PQI5JzHlQpiLZRUrA3mdg+RLb5cRfk0oyeCyxgL4CYuxbipp4TfrvggOBaYrBYR20ABJEOSiCcHWXspFcK0nZNBRkulrThV5IqRSr8nz1DqNhXbJlcBoW0qGvShVWqBlhM9PQBobBGByDqRAEwMUmAAB+7YRHgDoXyyh6DLHINcRwzASD0DtX1O2wAiykAALr0FkIBAAQt3fyeKVhevIL404BBOZfiCJ6rwsJan1J9RAT2KrfQbEYBAcllNuCsD8N+PBBAi05pIPmigiRS1cnxd+RtxLize3fKQXQebpFRnTf9HmmRi0bCeNqO2wt6AR1QO2Els87gbHfKwUEASNoQmxCEfIqq1RGtivqGBkEIBfgAKqBPoAAORPW0NopxD0UFPR9AhV6b2nBPdUr8VqCDnpfbe-UJ7wIfq-eo39xr8XtKuaS5tPR33fmA9miAxDc3TKAlyFNMA03xszZ7WtiGGmzO9k8NIvgqnVUqFoHSfzlYClyeUgjfiazwnvces9BDYOfqIZ7IFmKwOMGORB659A7mrMg+aaD5QANAaIeor9DTxM9CIzK+VRLpWOi+sK6Fam4iwpo4y-pDH6AaXKMxx96jJNwc4+inj+6FPyFpsqlM+yDHtx6O02yFiXPlEnXzTzFQ13XN8-C+AC0W6BaqVjABtlSNcfgEdakgGIsLXA-QUTZKNHKzBT5oRFA0iiJi9q72MJcW-sC5SnF6TVVyECyZs9tkavVYAke0zdXGsPoA4F2DC12Nfo64BlZ5mOOIdODIuRORKGkDsUQO+7iCFcodE0au1UmkqMqOohRfIlEraPKN8o+Ktt2NydEeZqj8ikvoLQBg+27ZHf21B1DPQuZpHUVpC9rWIB4JzOwZgSg41QBtbvTgWl4R7ZO+0m7J27vsvKI99RUIdoYl8I9jYWkg5CpTL4S21t5JxHHPQAAaqsNIX2lByGY-QE9KGIDfdXnyFgVPVhewwIfAzRmcgg8qHYmIx2OdneE1d3JVzbtifu6MGHBC4fkAR0jw+grdy+AJ59uA1PSdvfJ+BSn1PAK06CMwBnIQmdxTVPCbtvbEdyDSHuw5fGCXnKu4i-nvSudC7S1Dk3Og81aSsLO8C7VWC8thEUoVsMQicEx9E2207BoK6J0rknZO8qDRSmQV1xyKdpNsgB6Z+vDf6kGfqRgyjDh8YQ0h+tjS84ndgyhuI+3zPTOs6cUgPgADCjglCcPhN+RuXeS41Jx1T7vvgC-0nxBsQduD5ILQIPmMsjoNibWkQZ1t98ps9-DqXSbTcUu4zU8Jrvq-76983zUgR0iRelTBumxgnQrBKCpwqf81rAK+DT+KzPXtvZ9SiCsgApBgJkjAlc++d8D8n4x+LOrKKgUOmkYAAA0krmULfooPfpPE-nijAO6qpFjLCEGrPvPliGGhkFanyBABgEDp2EZgCBsKsDcN5rJshtqufnitbnbuDhzqikwTkG7h7mAF7nAD7vJP7vxlzsHhIO2GHjbK7MUPQFsvaooDoIBLYM6vQOBFoCHG2BgYoAAG-KBcqXpvZkHaRG6dhaQABicAigEeX+8y7Yr2fKO0fKFA4cfkxyrM8hCgy8EAbgP2JgCBEUd+IgqBNq6BmB5AE+fK2eXQueI2SU42+Qx8C68SiS6ic2qwyQjYHe+oW2a2iiyiqiSa+okgX4osBCc0vg0++24W8kVW3OUA+QCW1R2y0AGAOgGBtkTQWAJ69sfiRRbgGBBC0+qMHsRRos2Sjo548+EIBEGKNm5Q5oiQX4UI12cQSxiO3gU+vgGY-+GwqYGA7wGwBE2x0ElYGw+gbIGAjCkW-Ypx1cGADg7g+054fiJAGA1cIgvgqx8xix3g2y3YC0HRXRO2OQx8l0tRp2dCGwlRKq1RgWtQs6a8Lko8jwa81AWIuI+IlcrApIHotkTI2x8IdQtgC0vRtgGwbIaMVxWkzAlckgFJa81JiMnYbI9xa8AAWkroBKQDSSyR-HEgvMOgLNDmfGvNHsTooDYbEk7Aki7G7CoLIbjurhUoydSGjGqrZKYQAIJtBWD2xFoTAYBZxTSLQbDFAABWKMw2pw1w7o5R-mWkXqkgXwjUo8pcgwH8DE7omJ2Jcs7wfifQHsyJH8Dp7wzpfilxvgc+9AgZh8Dp2Izppx5ooI32JglJYADpM0OePQ4ZTICZsIQZXgkgcZlcjwSZlwqZ6Z8ZQi3c+0fibgRUtuEOEJYJVROKuZKJaJeIgBLp3puJ-+QJzBxyAAhPIBgBEHyr4Ptg0TipRlDnWeoBOY2fAJCSdlOTUdGVpNQIkAQAROWBxF6TiYtH2fCOwADCUHTHeBYJXEEPsCsgYKWEyKmGSagAeQCbqfQLdC6h9O0Z0W+e4LUGvLFMqVyCee2rZNPlpLIXEBIfJJXFpIqcChFOQMUJIAYFYJUOQHFIFnhHmVGZ0KiTiJ2bBTQFuTuXudpGOv+RjEIj2YeUyIdCykVlAcef9I2qCTAReTAFeTsHALefeY+TIc+f8T+S-M8BBEJV0RsH+W6YfIBVhdlqeWvJBZEljoiXJeuTQB2RiS6ZRdcdRQeXiXRZ2HujWEumqafjtnEQkQ-N1MFCkY2mkRkctqojkRtnkZUAUQ9mjF+HVGtmjAuRzmVjUfti0n4pNN5WtkEPwpNP5XUYFTMacF8UsbDt4Gsd5tPrseWDsXsQcUceMScVGbcZcWLAVecTydBBeAlaQW8dVJ8dhN8VCiaXSOJd0caiCRXjzk2cFdCa2Z3pIPCR-KpVGXaTQCxGxGRWOjRQZYFoSW0bhWFT5WMRMeGl5QteVdsuSWyKmQyWFmVVpOySIEINyacgtJ0tZchlpCMk-BAH1DUBMofGslnoFoaWvHEqSMmQkL2DYQApdcFNdeMncAAmKoKTkKqVcZqdqW+YhKQAacKbiY1eacTJafqNaSUOpQ6U6ZiTpVpB6YkPuT6X6TGLaThfaQWSGZmeUOGZGWjQWUWUiYmcIGWWvBWeTSDd4ucjmUNcTWmTTZWSWQzSmUzQWRmS6dWRtLWW2A2R1UuWCYFW2R-MxKxOxGTN2fpUef8FQRolcQvhZRAhNgkWTrNvZToOkU3JkT0NkaUbkVtgUQlXVUleLildeBsVsRzbsfsfQIcRzXldsmcRcWzcVb7WVeMRVfqC8dVR8SlYlT8Y1S+T+f2fiiOWOawDFfkDVjOUrBkVGIMfgdIqcb4AYJGReHJXCTjFpLJVwGyGZeDTqXJcycdR-PtZyUdQ8R-H9FsDAPPG9sDUKULIfBqe4BkD7jsGEb9OoLAJ3bAmUK-vQMZHIEzu-mEEBdSFDTDb3RzWaRaUZfCP6UTYLZlGTUYZ2DJNVDNKeC9m9lav9iQBQMlINIwA6oHPQGjvQLrHbLLimFTkoFrnAHTrrgoYYXLYfCojoCYO+LjUidXI8QOAZtwR5eUHnj0EUYlgMSnfVmCTVuBD0ffJ9SkdsBkL4EgzCfQM0a0c1X4rSI4nECTO8HkmUSPtfkUe7hbvPv2W1b-IuXAMuRzvVr1f1YfINepfheiV2RNarTmQSX0RsYw72MAI6GGiscUBsNI2kMAEyGGgANSkTFDrV0kfzbXwh10t2HyN2HWjx1D12Hxt3j3Mbd3PUfz92D3Xkj1WMd1k7T2z3z3wXd2g0LTV2Q36l2PGlcCJAI3FhI09Ao2735mZQY3aXSXY1ujgOiP42nA73U372hmnCU2AMk2ZS025mlkC3ROSDC1hls2+Ac3pOFm8303JnllC2VmWQ1mnBzmS11GhboNvano5MaUEVaXJO9lMjx3W7Dlz1J2oNdMAbp2ditMp0dP7YYM9Obnbm7nK0DO0UGYgV3BsWHwcVcU3kLR3n-78UFKx0SXvmiVfn0CvmSVY2QDd05BbMHngVgDT1QVRI2ztjJBuxEUL2IpoWaIDCoXoUqDfPFCYVZ3+YvNCOEWjwbkkWrOYVCI6WRlYliP0W56QFMFPM7NaR7OjzXk8WHN8VPlnNvkfliXfnnNSUAUPPyWgWHxvPKXh5fM-NL2jCCOaUiPIvSWouTX-4Ys9Avga0Pz7RYi6R54BBBCSAanoC+CRALSRDbSrAfYLQ4IfYhBgAAghpAA)
