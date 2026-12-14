@@ -194,41 +194,41 @@ $$\iff \boxed{x_0 = X_0 \frac{1 + \rho}{2 + \rho}}$$
   
 ## T-Perioden-Modell, kontinuierliche Zeit
 
-Wenn eine Ressource in kontinuierlicher Zeit mit der Wachstumsrate rg$ wächst, und sie ursprünglich $X_0$ beträgt, dann beträgt sie nach $T$ Perioden $X_T=X_0 \times  e^{r\times T}$ Einheiten.
+Wenn eine Ressource in kontinuierlicher Zeit mit der Wachstumsrate $r$ wächst, und sie ursprünglich $X_0$ beträgt, dann beträgt sie nach $T$ Perioden $X_T=X_0 \times  e^{r\times T}$ Einheiten.
 
-Wenn der Nutzen zukünftiger Prioden mit der Rate $i$ diskontiert wird, dann beträgt der Gegenwartswert zukünftigesn Nutzens in Periode $T$ $u_{PV}(x_T)=u(x_T) \times e^{-i \times T}$.
+Wenn der Nutzen zukünftiger Perioden mit der Rate $\rho$ diskontiert wird, dann beträgt der Gegenwartswert zukünftigen Nutzens in Periode $T$ $u_{PV}(x_T)=u(x_T) \times e^{-\rho \times T}$.
 
 
-Die **Euler-Gleichung** in kontinuierlicher Zeit lautet dann $$u'(x_1)=u'(x_0) e^{(i-r)}$$
+Die **Euler-Gleichung** in kontinuierlicher Zeit lautet dann $$u'(x_1)=u'(x_0) e^{(\rho-r)}$$
 
-Der Gegenwartswert mehrerer zukünftiger Perioden ergibt sich aus dem Integral der absdiskontierten Nutzenwerte über die Zeit.
+Der Gegenwartswert mehrerer zukünftiger Perioden ergibt sich aus dem Integral der abdiskontierten Nutzenwerte über die Zeit.
 
-$U= \int_0^T u(x_t)e^{-it} dt$
+$U= \int_0^T u(x_t)e^{-\rho t} dt$
 
 Zunächst sei hier wieder von folgender Nutzenfunktion ausgegangen:
 
 $u(x_t)=ln(x_t)$
 
-Aus der Ableitung der Nutzenfunktion $u'(x_t)= \frac{1}{x_t}$ folgt der optimale Konsumpfad (**Euler-Gleichung**): $$\boxed{x_{t+1}=x_t \times e^{r-i}}$$.
+Aus der Ableitung der Nutzenfunktion $u'(x_t)= \frac{1}{x_t}$ folgt der optimale Konsumpfad (**Euler-Gleichung**): $$\boxed{x_{t+1}=x_t \times e^{r-\rho}}$$.
 
-Da dies für alle Perioden gilt, ist $$x_t= x_0\ e^{(r-i)t}$$
+Da dies für alle Perioden gilt, ist $$x_t= x_0\ e^{(r-\rho)t}$$
 
 
 Wie bestimmt sich aber $x_0$?
 
-Hier angenommen: Unendlich langer (bzw. hinreichend langer) Plannungshorizont: $T \rightarrow \infty$
+Hier angenommen: Unendlich langer (bzw. hinreichend langer) Planungshorizont: $T \rightarrow \infty$
 
 Die Ressource wächst mit der Rate $r$.
-Aus der Euler-Gleichung folgt bei der Nutzenfunktion $u(x_t)=ln(x_t)$, dass der Konsum mit der Rate $r-i$ wachsen soll.
+Aus der Euler-Gleichung folgt bei der Nutzenfunktion $u(x_t)=ln(x_t)$, dass der Konsum mit der Rate $r-\rho$ wachsen soll.
 
-Von den Erträgen auf die Resourcenausstattung $r\times X_0$ muss also der Anteil $r-i$ zurückgelegt werden, damit die Erträge in der nächsten Perioden entsprechend höher sein können. Der Rest kann konsumiert werden.
+Von den Erträgen auf die Ressourcenausstattung $r\times X_0$ muss also der Anteil $r-\rho$ zurückgelegt werden, damit die Erträge in den nächsten Perioden entsprechend höher sein können. Der Rest kann konsumiert werden.
 
-Also: $x_0=\underbrace{X_0\times r }_{\text{Erträge auf den Bestand}} \underbrace{- X_0 \times (r-i)}_{\text{Rücklage für späteren Konsum}}=X_0(r-r+i)=iX_0$
+Also: $x_0=\underbrace{X_0\times r }_{\text{Erträge auf den Bestand}} \underbrace{- X_0 \times (r-\rho)}_{\text{Rücklage für späteren Konsum}}=X_0(r-r+\rho)=\rho X_0$
 
 
 Der intertemporale Konsumpfad ergibt sich also als
 
-$$ \boxed{x_t=i X_0\times e^{(r-i)t}}$$
+$$ \boxed{x_t=\rho X_0\times e^{(r-\rho)t}}$$
 
 :::{.callout-note 
     icon=false 
@@ -241,36 +241,36 @@ Notation: Ein Punkt über einer Variable bezeichnet ihre Veränderung in der Zei
 
 $\dot{X}(t) = rX(t) - x(t), \quad X(0) = X_0, \quad X(T) = 0$
 
-$\dot{X}(t) = rX(t) - x(0) e^{(r - i)t}$
+$\dot{X}(t) = rX(t) - x(0) e^{(r - \rho)t}$
 
 Auflösen:
 
-$X(t) = e^{rt} \left( X_0 - x(0) \int_0^t e^{-is} \, ds \right)$
+$X(t) = e^{rt} \left( X_0 - x(0) \int_0^t e^{-\rho s} \, ds \right)$
 
 Integral auflösen
 
-$X(t) = e^{rt} \left( X_0 - \frac{x(0)}{i} \left( 1 - e^{-it} \right) \right)$
+$X(t) = e^{rt} \left( X_0 - \frac{x(0)}{\rho} \left( 1 - e^{-\rho t} \right) \right)$
 
 $X_T=0$, also
 
-$X_0=\frac{x(0)}{i}( 1 - e^{-iT})$
+$X_0=\frac{x(0)}{\rho}( 1 - e^{-\rho T})$
 
-$\iff x_0 = \frac{i X_0}{1-e^{-iT}}$
+$\iff x_0 = \frac{\rho X_0}{1-e^{-\rho T}}$
 
-$x_t= x_0\ e^{(r-i)t}$
+$x_t= x_0\ e^{(r-\rho)t}$
 
-$$ \iff \boxed{ x_t=\frac{i X_0}{1-e^{-iT}}\ e^{(r-i)t}}$$
-
-
-$x_t= x_0\ e^{(r-i)t}$
+$$ \iff \boxed{ x_t=\frac{\rho X_0}{1-e^{-\rho T}}\ e^{(r-\rho)t}}$$
 
 
-$$ \boxed{ x_t=\frac{i X_0}{1-e^{-iT}}\ e^{(r-i)t}}$$
+$x_t= x_0\ e^{(r-\rho)t}$
+
+
+$$ \boxed{ x_t=\frac{\rho X_0}{1-e^{-\rho T}}\ e^{(r-\rho)t}}$$
 
 
 Mit $T \to \infty$
 
-$$ \boxed{x_t=i X_0\times e^{(r-i)t}}$$
+$$ \boxed{x_t=\rho X_0\times e^{(r-\rho)t}}$$
 
 :::
 
@@ -397,4 +397,4 @@ if (!is.null(root_res)) {
 ```
 
 
-[Intertemoraler Konsumpfad bei unendlichem Zeithorizont](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAYgB8ACAMwEsAbORetTLAHQjr1SzUu04ARAJ7QYzAM4EAFnHpY4cuUQCuAJwIUAtADWA1iSKyVAZWYwtrKMJL9+rZgCMdUHZIAUcxWYISQBKFwgtZnoAHgMmVkiAEwAFKABzOF9+eiF0uQASZShErIgcnNI8-LlSSXZfAAkAFQBZABkssGzynPciRMl6EG6enMYSUgNGWDZJTgByAEkyOB153Ho5KAg5AzlV5kYAbhHR9ygCEzSdbQhEg2JWIh1OakYADkYATmmTstGAL6nHIYYSiOAGVDbOCsIbA8rnS7XW73R7PV4ABgxAHZ3IxjvCcmiXvQAO6Bch-UblKGJRJBNKcABMGNQAA8qdT6H0dIlVgYvPStHJOO92ZzqTBvGkggY+qRSBZmayOfCgf8ehhSTDYcMNWcLlcblo7g8iE8SW98daJWdnnySQBGdmbc3MRL0ahwL5wfQE-U9HkOgXFZjC0XiwncohsvaKYpEUmcDH0AAsLoAbC6dGlzr4MRsC-QixiMBiAKwhW05dXUjCoJ6TYhkKBBVZwgM04r0iCM+iO8uRzu9Q3Ik2o83oz3Wm1RoP8wVhkX0MWq4fR2MBBNJ4tpzPZ3NQfOFk-FjCOqtRqU52XyxUwZVD6m10bUHTqeykAD62lIqC0pAdlyTATHszAAF4cP255wDA1blOMZAGNqzBpIopCcH0rCJPBRKTpaADMRG4fQtI9n2A5Ply84kkyLqaG4HrUEy7xQNiqbliRNEhkKy6rlxo7GqaxKvHAGb4nAOFRuQbKTFAbhpBAnD6CsOjwS+OS8GAIRhP8IS4OEOT0gAbqUPQEA4Gj0AAvPQWlguwkLQqwWkGfqiiOp0UgyPISgqGoGjaHohimOYlj0DYdgOE4EBabpOT6YZmzunA5w6G0UCSL+ZnlHIKVpakEAwjlPRyIxqzLP+pAlaMWkABoYq5UZacsIjMPJ7YBZougqe46iVHc9B1YAAQSIE166yGUtnlkWUpsjZ9AskWxnyVoKi2Y6WIbDUcCoAtjrwolnZlSlOiVQBNU9FpOiKEQ43AVp4jyGYZBbKQ4H0AA9PQADicAZBApLeKQcioDoAAnjCrBQH2AIPAY14FeQQLbNUDzRtGwrQk61nhiBHbeQe22aWWLlodbnUidDrndVzVgDo91clpADqFyKDUWgwHIXjkPQLyM5KyPExsc37Zjq04yTGYE7tKNlhW5PwqgjStB0WnRO4AB8LT9Dq2zQIo8CINEn1a-QADyqDCFK7A6PQACiZAG-AqDTB6bK+KQIQLSN9CAKNE9Cw-79BwNEchaKgmu+HbgBIRIHISkCb4eR3F8XlEdpxSkEhXFfCJm+O6C3XR+rDfr+VWuUIcCyebAFVZ0NxEN+1twKnFOjPnFlQFZtlaQ2Tdmi2bYM3gpGNrXf4XX3jZfhQpDO63o-KKh6FF2ABGpiqbd58wpldz3dlgP3TYTK2RUjxsx8T-X09N1+76BT1i8bMvaGAb36+b+y2+dp3llyGvY+g9KjD0rlfOuU8j4zwiO9CgldX6rw-hvLe2k04JW6LpXS-B9g6GMu2WITATQEBigXCAVUNjlwAt7PUFRbBwC-GjeQMQ4jvguMIPBvgaG5TgAAR2PP2La9B2C9lIIoDAv4FozQxGnAEWD-gwF1qwL8iRHBQGYXzOAbDd6ZC4TkOqX4UzqKCFVfIDVTg3SIDkAhxiAL5AseYno1iyG2IZvqFu6iW4MLZPIXwaChDmisXER0EIMxJRyNQC2VtbAdTto7eeUBDa7TdpwD2XsfYGPoAAKj5rdLJIc2TK2jvQFht1vbZK9qcNkX5AIEMYEQkhaTdHlH0SmbJFi8nV0KXbEpRAylCD8eqU4ESupBV6v1bYHo6qe29lAYU9BEh1U+okd+fM8lTLSXEVJ+khr5m9rZFppxDj0F8FAdwcho7e01v42EAAyG5XAzlFJ6Zc651D4T6KxmtABBCWkdIKUU8pdDvZxF8L8tpuTvo6D6b4TpAKhBAuKfkrpiKLF9JbjpU4AIQ6sH2PQI5JzHlQpiLZRUrA3mdg+RLb5cRfk0oyeCyxgL4CYuxbipp4TfrvggOBaYrBYR20ABJEOSiCcHWXspFcK0nZNBRkulrThV5IqRSr8nz1DqNhXbJlcBoW0qGvShVWqBlhM9PQBobBGByDqRAEwMUmAAB+7YRHgDoXyyh6DLHINcRwzASD0DtX1O2wAiykAALr0FkIBAAQt3fyeKVhevIL404BBOZfiCJ6rwsJan1J9RAT2KrfQbEYBAcllNuCsD8N+PBBAi05pIPmigiRS1cnxd+RtxLize3fKQXQebpFRnTf9HmmRi0bCeNqO2wt6AR1QO2Els87gbHfKwUEASNoQmxCEfIqq1RGtivqGBkEIBfgAKqBPoAAORPW0NopxD0UFPR9AhV6b2nBPdUr8VqCDnpfbe-UJ7wIfq-eo39xr8XtKuaS5tPR33fmA9miAxDc3TKAlyFNMA03xszZ7WtiGGmzO9k8NIvgqnVUqFoHSfzlYClyeUgjfiazwnvces9BDYOfqIZ7IFmKwOMGORB659A7mrMg+aaD5QANAaIeor9DTxM9CIzK+VRLpWOi+sK6Fam4iwpo4y-pDH6AaXKMxx96jJNwc4+inj+6FPyFpsqlM+yDHtx6O02yFiXPlEnXzTzFQ13XN8-C+AC0W6BaqVjABtlSNcfgEdakgGIsLXA-QUTZKNHKzBT5oRFA0iiJi9q72MJcW-sC5SnF6TVVyECyZs9tkavVYAke0zdXGsPoA4F2DC12Nfo64BlZ5mOOIdODIuRORKGkDsUQO+7iCFcodE0au1UmkqMqOohRfIlEraPKN8o+Ktt2NydEeZqj8ikvoLQBg+27ZHf21B1DPQuZpHUVpC9rWIB4JzOwZgSg41QBtbvTgWl4R7ZO+0m7J27vsvKI99RUIdoYl8I9jYWkg5CpTL4S21t5JxHHPQAAaqsNIX2lByGY-QE9KGIDfdXnyFgVPVhewwIfAzRmcgg8qHYmIx2OdneE1d3JVzbtifu6MGHBC4fkAR0jw+grdy+AJ59uA1PSdvfJ+BSn1PAK06CMwBnIQmdxTVPCbtvbEdyDSHuw5fGCXnKu4i-nvSudC7S1Dk3Og81aSsLO8C7VWC8thEUoVsMQicEx9E2207BoK6J0rknZO8qDRSmQV1xyKdpNsgB6Z+vDf6kGfqRgyjDh8YQ0h+tjS84ndgyhuI+3zPTOs6cUgPgADCjglCcPhN+RuXeS41Jx1T7vvgC-0nxBsQduD5ILQIPmMsjoNibWkQZ1t98ps9-DqXSbTcUu4zU8Jrvq-76983zUgR0iRelTBumxgnQrBKCpwqf81rAK+DT+KzPXtvZ9SiCsgApBgJkjAlc++d8D8n4x+LOrKKgUOmkYAAA0krmULfooPfpPE-nijAO6qpFjLCEGrPvPliGGhkFanyBABgEDp2EZgCBsKsDcN5rJshtqufnitbnbuDhzqikwTkG7h7mAF7nAD7vJP7vxlzsHhIO2GHjbK7MUPQFsvaooDoIBLYM6vQOBFoCHG2BgYoAAG-KBcqXpvZkHaRG6dhaQABicAigEeX+8y7Yr2fKO0fKFA4cfkxyrM8hCgy8EAbgP2JgCBEUd+IgqBNq6BmB5AE+fK2eXQueI2SU42+Qx8C68SiS6ic2qwyQjYHe+oW2a2iiyiqiSa+okgX4osBCc0vg0++24W8kVW3OUA+QCW1R2y0AGAOgGBtkTQWAJ69sfiRRbgGBBC0+qMHsRRos2Sjo548+EIBEGKNm5Q5oiQX4UI12cQSxiO3gU+vgGY-+GwqYGA7wGwBE2x0ElYGw+gbIGAjCkW-Ypx1cGADg7g+054fiJAGA1cIgvgqx8xix3g2y3YC0HRXRO2OQx8l0tRp2dCGwlRKq1RgWtQs6a8Lko8jwa81AWIuI+IlcrApIHotkTI2x8IdQtgC0vRtgGwbIaMVxWkzAlckgFJa81JiMnYbI9xa8AAWkroBKQDSSyR-HEgvMOgLNDmfGvNHsTooDYbEk7Aki7G7CoLIbjurhUoydSGjGqrZKYQAIJtBWD2xFoTAYBZxTSLQbDFAABWKMw2pw1w7o5R-mWkXqkgXwjUo8pcgwH8DE7omJ2Jcs7wfifQHsyJH8Dp7wzpfilxvgc+9AgZh8Dp2Izppx5ooI32JglJYADpM0OePQ4ZTICZsIQZXgkgcZlcjwSZlwqZ6Z8ZQi3c+0fibgRUtuEOEJYJVROKuZKJaJeIgBLp3puJ-+QJzBxyAAhPIBgBEHyr4Ptg0TipRlDnWeoBOY2fAJCSdlOTUdGVpNQIkAQAROWBxF6TiYtH2fCOwADCUHTHeBYJXEEPsCsgYKWEyKmGSagAeQCbqfQLdC6h9O0Z0W+e4LUGvLFMqVyCee2rZNPlpLIXEBIfJJXFpIqcChFOQMUJIAYFYJUOQHFIFnhHmVGZ0KiTiJ2bBTQFuTuXudpGOv+RjEIj2YeUyIdCykVlAcef9I2qCTAReTAFeTsHALefeY+TIc+f8T+S-M8BBEJV0RsH+W6YfIBVhdlqeWvJBZEljoiXJeuTQB2RiS6ZRdcdRQeXiXRZ2HujWEumqafjtnEQkQ-N1MFCkY2mkRkctqojkRtnkZUAUQ9mjF+HVGtmjAuRzmVjUfti0n4pNN5WtkEPwpNP5XUYFTMacF8UsbDt4Gsd5tPrseWDsXsQcUceMScVGbcZcWLAVecTydBBeAlaQW8dVJ8dhN8VCiaXSOJd0caiCRXjzk2cFdCa2Z3pIPCR-KpVGXaTQCxGxGRWOjRQZYFoSW0bhWFT5WMRMeGl5QteVdsuSWyKmQyWFmVVpOySIEINyacgtJ0tZchlpCMk-BAH1DUBMofGslnoFoaWvHEqSMmQkL2DYQApdcFNdeMncAAmKoKTkKqVcZqdqW+YhKQAacKbiY1eacTJafqNaSUOpQ6U6ZiTpVpB6YkPuT6X6TGLaThfaQWSGZmeUOGZGWjQWUWUiYmcIGWWvBWeTSDd4ucjmUNcTWmTTZWSWQzSmUzQWRmS6dWRtLWW2A2R1UuWCYFW2R-MxKxOxGTN2fpUef8FQRolcQvhZRAhNgkWTrNvZToOkU3JkT0NkaUbkVtgUQlXVUleLildeBsVsRzbsfsfQIcRzXldsmcRcWzcVb7WVeMRVfqC8dVR8SlYlT8Y1S+T+f2fiiOWOawDFfkDVjOUrBkVGIMfgdIqcb4AYJGReHJXCTjFpLJVwGyGZeDTqXJcycdR-PtZyUdQ8R-H9FsDAPPG9sDUKULIfBqe4BkD7jsGEb9OoLAJ3bAmUK-vQMZHIEzu-mEEBdSFDTDb3RzWaRaUZfCP6UTYLZlGTUYZ2DJNVDNKeC9m9lav9iQBQMlINIwA6oHPQGjvQLrHbLLimFTkoFrnAHTrrgoYYXLYfCojoCYO+LjUidXI8QOAZtwR5eUHnj0EUYlgMSnfVmCTVuBD0ffJ9SkdsBkL4EgzCfQM0a0c1X4rSI4nECTO8HkmUSPtfkUe7hbvPv2W1b-IuXAMuRzvVr1f1YfINepfheiV2RNarTmQSX0RsYw72MAI6GGiscUBsNI2kMAEyGGgANSkTFDrV0kfzbXwh10t2HyN2HWjx1D12Hxt3j3Mbd3PUfz92D3Xkj1WMd1k7T2z3z3wXd2g0LTV2Q36l2PGlcCJAI3FhI09Ao2735mZQY3aXSXY1ujgOiP42nA73U372hmnCU2AMk2ZS025mlkC3ROSDC1hls2+Ac3pOFm8303JnllC2VmWQ1mnBzmS11GhboNvano5MaUEVaXJO9lMjx3W7Dlz1J2oNdMAbp2ditMp0dP7YYM9Obnbm7nK0DO0UGYgV3BsWHwcVcU3kLR3n-78UFKx0SXvmiVfn0CvmSVY2QDd05BbMHngVgDT1QVRI2ztjJBuxEUL2IpoWaIDCoXoUqDfPFCYVZ3+YvNCOEWjwbkkWrOYVCI6WRlYliP0W56QFMFPM7NaR7OjzXk8WHN8VPlnNvkfliXfnnNSUAUPPyWgWHxvPKXh5fM-NL2jCCOaUiPIvSWouTX-4Ys9Avga0Pz7RYi6R54BBBCSAanoC+CRALSRDbSrAfYLQ4IfYhBgAAghpAA)
+[Intertemporaler Konsumpfad bei unendlichem Zeithorizont](https://shinylive.io/r/app/#code=NobwRAdghgtgpmAXGKAHVA6ASmANGAYwHsIAXOMpMAYgB8ACAMwEsAbORetTLAHQjr1SzUu04ARAJ7QYzAM4EAFnHpY4cuUQCuAJwIUAtADWA1iSKyVAZWYwtrKMJL9+rZgCMdUHZIAUcxWYISQBKFwgtZnoAHgMmVkiAEwAFKABzOF9+eiF0uQASZShErIgcnNI8-LlSSXZfAAkAFQBZABkssGzynPciRMl6EG6enMYSUgNGWDZJTgByAEkyOB153Ho5KAg5AzlV5kYAbhHR9ygCEzSdbQhEg2JWIh1OakYADkYATmmTstGAL6nHIYYSiOAGVDbOCsIbA8rnS7XW73R7PV4ABgxAHZ3IxjvCcmiXvQAO6Bch-UblKGJRJBNKcABMGNQAA8qdT6H0dIlVgYvPStHJOO92ZzqTBvGkggY+qRSBZmayOfCgf8ehhSTDYcMNWcLlcblo7g8iE8SW98daJWdnnySQBGdmbc3MRL0ahwL5wfQE-U9HkOgXFZjC0XiwncohsvaKYpEUmcDH0AAsLoAbC6dGlzr4MRsC-QixiMBiAKwhW05dXUjCoJ6TYhkKBBVZwgM04r0iCM+iO8uRzu9Q3Ik2o83oz3Wm1RoP8wVhkX0MWq4fR2MBBNJ4tpzPZ3NQfOFk-FjCOqtRqU52XyxUwZVD6m10bUHTqeykAD62lIqC0pAdlyTATHszAAF4cP255wDA1blOMZAGNqzBpIopCcH0rCJPBRKTpaADMRG4fQtI9n2A5Ply84kkyLqaG4HrUEy7xQNiqbliRNEhkKy6rlxo7GqaxKvHAGb4nAOFRuQbKTFAbhpBAnD6CsOjwS+OS8GAIRhP8IS4OEOT0gAbqUPQEA4Gj0AAvPQWlguwkLQqwWkGfqiiOp0UgyPISgqGoGjaHohimOYlj0DYdgOE4EBabpOT6YZmzunA5w6G0UCSL+ZnlHIKVpakEAwjlPRyIxqzLP+pAlaMWkABoYq5UZacsIjMPJ7YBZougqe46iVHc9B1YAAQSIE166yGUtnlkWUpsjZ9AskWxnyVoKi2Y6WIbDUcCoAtjrwolnZlSlOiVQBNU9FpOiKEQ43AVp4jyGYZBbKQ4H0AA9PQADicAZBApLeKQcioDoAAnjCrBQH2AIPAY14FeQQLbNUDzRtGwrQk61nhiBHbeQe22aWWLlodbnUidDrndVzVgDo91clpADqFyKDUWgwHIXjkPQLyM5KyPExsc37Zjq04yTGYE7tKNlhW5PwqgjStB0WnRO4AB8LT9Dq2zQIo8CINEn1a-QADyqDCFK7A6PQACiZAG-AqDTB6bK+KQIQLSN9CAKNE9Cw-79BwNEchaKgmu+HbgBIRIHISkCb4eR3F8XlEdpxSkEhXFfCJm+O6C3XR+rDfr+VWuUIcCyebAFVZ0NxEN+1twKnFOjPnFlQFZtlaQ2Tdmi2bYM3gpGNrXf4XX3jZfhQpDO63o-KKh6FF2ABGpiqbd58wpldz3dlgP3TYTK2RUjxsx8T-X09N1+76BT1i8bMvaGAb36+b+y2+dp3llyGvY+g9KjD0rlfOuU8j4zwiO9CgldX6rw-hvLe2k04JW6LpXS-B9g6GMu2WITATQEBigXCAVUNjlwAt7PUFRbBwC-GjeQMQ4jvguMIPBvgaG5TgAAR2PP2La9B2C9lIIoDAv4FozQxGnAEWD-gwF1qwL8iRHBQGYXzOAbDd6ZC4TkOqX4UzqKCFVfIDVTg3SIDkAhxiAL5AseYno1iyG2IZvqFu6iW4MLZPIXwaChDmisXER0EIMxJRyNQC2VtbAdTto7eeUBDa7TdpwD2XsfYGPoAAKj5rdLJIc2TK2jvQFht1vbZK9qcNkX5AIEMYEQkhaTdHlH0SmbJFi8nV0KXbEpRAylCD8eqU4ET7ZsigCYXmbQABv4dez0GMiQegiQ6qfUSO-PmeS6qe29nEVJ+khr5m9rZFpY19QRM2Wko5GTsmdN8EUnpfSKn6n0VjNaACCEtI6QU253Scm9LyS3ORPQIkNDYIwOQdSIDjOYAsxgAAfu2ER4A6F8soegyxyDXEcNCsosK+p22AEWUgABdegshAIACFu7+XoEEDFPNMh+IIJzL8tL-peFhLU+p2LPZfjwQQDYjAIDUPhFsdArA-Dfj5QKrlJAeUUESMK9chx6BysGtEYm3t3ykF0BAA5UZWWYvIL4QVGwnjajtsLegEdUDtlst+eVGx3ysFBAEjaEJsQhHyC81unZZGnEGfqGBkEIBfgAKqBPoAAOVDW0Nopwg0UDDR9Ah0bY2nFDdUr8EKCARtTXG-UobwKZuzeovNYSaWMBVe0zW-jWCKupBm78JbOUQGIdyxpUYmUwBZSsTFrBPbStbQ0qAWhvZPDSL4Kp1VKijr6TcgUuTykjp0mqeECaQ3hoIY2rNRDPZ0IGeW5V0dck1sVLCAAZOe9Zp7zT1tGIW4tRD1HZoaXe6k47fAfLaX03wjovq-J-X+uI872nlJXb6tdAFg1JvUQ+ptu6AX+vLW4Gol0hoZMuQWeE7TbIWPbj0C1fN8PlDPQtM9xHaHwDI3Qij9AqlYwAbZKde74BHWpEWhjC0j12xvXWjRysv1EaERQNIoiWNwB0iHVg+wo0xraLR558lGPoe9XIWj66w0LQ06G9TUHE2Fq03pjd4FaONoWtu7Npmi1rLgzu1tpwZGAvoJQ0gdiiB33cQQ98dxVhNGrtVJpKjKjqIUXyJRQWjxOZyEeiLdjcnREWao-IpHaAMFi3bBLsWz1vvKFzNI6itKRqM3gnM7BmBKBpdAKFxlOBaXhDFpL7TMtJey0BLkeX1FQh2hiXweWNhaSDoACSJdy+EttbeScRxz0AAGqrDSGVpQch130FDVs+gEByurz5CwDbqwvYYEPn4ms9XK2+HSzERLlRksBMvZdqAcXLE1qy7etrko5D5YIV18gPW+uHztsNlMvhZulbgJtpbRmVvgTWxtpQgFttBGYHtkIB24qrs7FqnVvX3sHtivqI9UB3ByDO414pd2Hve2a1d1rTScgY50LqrSVgbXgXaqwaYrBYRFOG7DEInAxvRNtlawawP5ug8W8tvKg0UpkBRSq1bFzIdbOR6j-UAaeiMGUYcStLa22yo7b-JLja1txFi3BrZSHcc9FID4AAwo4JQnD4Tfkbs7kuNTJsbZd8azX+INistwfJBaBB8xlkdBsTa0ijsVpVc79zrvw6lzc03egNaSZ-tu7Hu+D9PxJ5qQI6Rr3Rig2RWQRgnQrBKA2wqf8kLAK+Hl4cxXXtvZ9SiGsgApBgJkjBK6Z-jznl3UeARSZkzT8oWkADSoOygV8UFXyeteaUwDRapLGsICWh-D1iElGQIV8ggBgOrEHVcbFWDcQjL7uUScL9F0753Kf3YsTlgjcBtX0-L8z1n7POcZfjhIds-ONsrsxQdGa2cKigOggEtgSK9A4EWgIcbYy+igkyyg3mUaRmh+2kaO1IWkAAYnAIoILq3osu2EVhzjtBzhQOHH5CqqzBAQoMvBAG4BViYNPhFJXiIAvuMkvivuQAHhzsrl0Kro5klC5vkMfLPE7AklRl5vKqsMkI2I7vqBFiFoosoqor4qcJIF+KLAQnNL4MHrFvRkphsLFhxkpnstABgDoMvrZE0FgKGvbH4toW4MvgQsHqjB7NoaLNko6OeOHhCAROBqcOaIkF+FCBlnEBEb1t4EHr4BmF3hsKmBgO8BsARIkdBJWBsPoGyBgIwspmHvQDkRgA4O4PtOeH4iQBgNXCIL4NEaEeEd4Hst2AtPYY4VFmPE3GhlljRmTsYdJrRrUDamvC5KPI8GvNQFiLiPiJXKwKSB6LZEyIkfCHULYAtC4bYBsKMmyMplpMwJXJIGjLsWAPsYjJ2GyKUWvAAFqg6ASkAHGXEfxxILz0oCy5Znxrwi4LaKAkGxJSGJLAF8igFpJTZQ4VJnHUhozqALS4EACCbQVg9sAqEwGAWcU0i0GwxQAAVijA5qcNcO6AYa6ofJipIF8I1KPKXIMB-AxO6LMfMXLO8H4n0B7OMR-KSe8BSX4vkb+tkcSVpKSdiBSXyc6sIJcMcaSTNCrj0DyUyCKWvIKcKUUeaKCOViYBKV4JIFKZSd3PtH4m4EVETj0fAKYUlv0WpsqbCB-JMTiHiD3pSQyYsV3h0UegAITyAYARAc7E5XbmHSaSZj4GnqA+n3Ytymm+m8omGWkTGJAEAETlgcT0kLGLTOnwjsAAwlB0x3gWCVxBD7BrIGClhMiphbGoDJltFIn0C3TIofR2EOGVnuC1BryxQQlcjpnypxFaS7Kk6AHySVxaRgnbIRTkDFCSAGBWCVDkBxS0Z4RWlFGdA2nTH2n9Y0CxnxmJnaSmpNkYxCKOkplMiHT+oj4qCBn-TypoaaRgDZkwC5k7Cv4LSFld4ll0ZlmtH1kvzPAQRvmOEbCNnUmHwtkznCYZlrzdlxC9mjFAVsmHyLl2mzHbn9imp7lLEHmdg441iOrQkbRYhOZiESEPzdTBTqLeYOgKFdGBaqKqFhbqGVCaH6hzRfh1QhZowhmmKRkDFk4tJ+KTSMUhZBD8KTSsWKb+kdENERGdbeAxGEbB7JHlhJEpFpEZF+FZFFHVx5HeIFHZFqWPHQQXghEH41HVT1HYSNE6DNF0jflOHlrHzdEta9GxbCVqZO6SDDEfyQXRnWksRsQblIXJkoW0arG2Hzk8VMW+H+Gkpoy8VhUXhbFHFrynG0YXEE7XG3FCAPHJW2SdIEXcpaRdRBS9T9TbAehaQbJK60ZolrxxKkhqkJCzJ8gAJ5VPwQB9Q1BFUALnJhCtkylshYX0BwkImVmISkCokfGLGYmJA4nEx4n6gEklDQUCmanknwX-laS0mJBJmMnMkxhElzkLWZScnSnlA8mFHzVgCKmVyPCqnikKmananckaW+BykeUkmalCkXUqlinqk3WZTammq6kbT6lthGl2UmmcXsUWmnXMSsTsRkwOl+Wpn-AAiYUFE4WiEQKuYSHLayE+Y6BkUBanAqF6FqERZ0UhEmXiWfaSXXhxEJFPXJGpH0DpFPXKV7LFH5FiyqW5E6V+F6X6hVGGV1GSViVNHjXln1kumnYelen9qxbaYBlKyKGdr8IR6s2+AGCFExXSQuU4xaSAVcA9XKb9WIlAVJVlEfw3EiBpWjx1AZWHx-RbAwDzxGZvE9AVUfywnuAZAs47B8G-TqCwBO2wJlAN5zJyAHaFrm5dWjBDUjVCwYlcATW4loXwgsk7XfWSAHVYGdgyTVQzSniFZGYQpQokAUDJSDRwp2xDa7i6x2z-a7gw5bZwA7aI6QGYHykfwqI6AmDvjrVjHVzlEDhR5066o45aHg3qKGFJbabhn3babgTOH3yzLEXbAZC+DaEMYbBWE2GWV+K0iOJxAkzvB5L6H0j4hr2L1pB7K82nA2V5wg1wAz35DT3OWuWHzuWQ1TFwVw0LT+UrGuFxHaH05pDACOgkpRHFAbCAO9jABMgkoADUpExQey2xxxCV8IptKVlt9x1tOlWk9tAd66LtEVcdWkHtXteZvt+Djty2IdxkYdTenVtGUJht8JxtIEZAsd6JT12JSdPQfis1ad7Ji1SpVJa8a1G1xMKRW1rJ-JZ1mpmd91PiJ1sj51YxH1apGpP1XJpwsp7dL1mUb1ajopGj6dv1Qi-1-YgNhprFYZZO09z1WksFMx39TpTIEtKq7pYd0trFc98tnYQZwNVO9lU9RmSaejjja5CZsNvlP9CN76Z5dwF5h815t5+ZD5RZz5BSYtP5VZn5tZ9AFZv5CFutRDOQ7Zg0tkweWkId4FUSNs7YyQbs-ZYAEdaScQE5miAw45k5KgjTxQ05naxJVTNAn9zjK51AkTG5eyojO5cx8NqF1IAyx5N+wF55WZTc94qT95tkj5xZpZ2TlZ1ZX5dZOTf5zZpTqzFTh8NTkS42gufTvdUFsjTjy5QiCFhRczsTCzow6F9ASNGiKN0i-AAaAQQQkgsJ6AvgkQC0kQ20qwJWC0OCJWIQYAAIRKQAA)

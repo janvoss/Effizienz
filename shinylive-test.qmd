@@ -1,0 +1,24 @@
+---
+title: "Mein Shinylive-Beispiel"
+#filters:
+#  - shinylive
+---
+
+
+```{shinylive-r}
+#| standalone: true
+library(shiny)
+
+ui <- fluidPage(
+  sliderInput("n", "Anzahl Punkte", min = 10, max = 200, value = 50),
+  plotOutput("plot")
+)
+
+server <- function(input, output, session) {
+  output\$plot <- renderPlot({
+    plot(rnorm(input\$n))
+  })
+}
+
+shinyApp(ui, server)
+```
